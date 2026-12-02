@@ -1,0 +1,4 @@
+﻿<resources>
+    <string name="payment_listener_label">星奈手帐交易通知识别</string>
+    <string name="payment_listener_description">在本机识别支付宝和微信交易通知的金额，保存为待确认记录。</string>
+</resources>
