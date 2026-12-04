@@ -67,7 +67,7 @@ $env:HOSHINA_KEY_PASSWORD = '<key-password>'
 
 ## 素材与参考
 
-- 动漫贴纸来源：[AI 小抽屉](https://aicubby.app/zh/resources/stickers)。项目维护者已确认本项目使用的素材均已获得授权。
+- 动漫贴纸来源：[AI 小抽屉](https://aicubby.app/zh/resources/stickers)，up主是小伙伴ko，素材仅用于开源免费项目。
 - 大肥鱼变体仅参考 [dafeiyu-pet](https://github.com/Sc111213/dafeiyu-pet) README 中的悬浮窗概念；参考仓库检查时未提供源码、图片或许可证，肥鱼矢量形象为本项目原创。
 
 ## 验证
