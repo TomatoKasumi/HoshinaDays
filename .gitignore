@@ -11,3 +11,23 @@ local.properties
 keystore.properties
 .release/
 release-keystore.properties
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.properties
+key.properties
+
+# Private exports, device backups and local logs
+/private/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log

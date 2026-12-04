@@ -16,8 +16,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogWindowProvider
 import java.time.LocalDate
 
-private val expenses = listOf("餐饮", "购物", "交通", "娱乐", "学习", "医疗", "居住", "其他")
-private val incomes = listOf("工资", "兼职", "红包", "其他")
+internal val expenses = listOf("餐饮", "购物", "交通", "娱乐", "学习", "医疗", "居住", "其他")
+internal val incomes = listOf("工资", "兼职", "红包", "其他")
 private val icons = mapOf(
     "餐饮" to "🍙", "购物" to "🛍️", "交通" to "🚃", "娱乐" to "🎮",
     "学习" to "📚", "医疗" to "🩹", "居住" to "🏠",

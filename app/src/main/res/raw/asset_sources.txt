@@ -1,2 +1,2 @@
 https://aicubby.app/zh/resources/stickers
-gemini.webp 和 seek.webp 由用户提供并确认已获个人使用授权。nana_cheer.webp、nana_happy.webp、nana_shy.webp 对应用户授权的 gemini-10、gemini-11、gemini-18。
+gemini.webp 和 seek.webp 由用户提供并确认已获授权。nana_cheer.webp、nana_happy.webp、nana_shy.webp 对应用户授权的 gemini-10、gemini-11、gemini-18。

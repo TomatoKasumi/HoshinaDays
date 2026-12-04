@@ -66,6 +66,9 @@ private data class EntryEditor(val day: LocalDate, val entry: Entry?)
 
 @Composable
 private fun JournalApp(model: JournalModel) {
+    var quickInput by rememberSaveable { mutableStateOf(false) }
+    val credential = DeepSeekCredential(androidx.compose.ui.platform.LocalContext.current)
+    var deepSeekKey by remember { mutableStateOf(runCatching { credential.read() }.getOrDefault("")) }
     var ledger by rememberSaveable { mutableStateOf(false) }
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var planEditor by remember { mutableStateOf<PlanEditor?>(null) }
@@ -88,11 +91,11 @@ private fun JournalApp(model: JournalModel) {
         snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             NavigationBar(containerColor = Color(0xFFFFF0F2)) {
-                listOf("计划", "账本").forEachIndexed { index, label ->
+                listOf("计划", "说一句", "账本").forEachIndexed { index, label ->
                     NavigationBarItem(
-                        selected = ledger == (index == 1),
-                        onClick = { ledger = index == 1 },
-                        icon = { Text(if (index == 0) "✦" else "▤") },
+                        selected = if (index == 1) quickInput else !quickInput && ledger == (index == 2),
+                        onClick = { if (index == 1) quickInput = true else ledger = index == 2 },
+                        icon = { Text(listOf("✦", "◉", "▤")[index]) },
                         label = { Text(label) }
                     )
                 }
@@ -127,6 +130,8 @@ private fun JournalApp(model: JournalModel) {
                 plans?.takeIf { it.period == day }?.records.orEmpty().let { it.isNotEmpty() && it.all(Plan::done) })
         }
     }
+    if (quickInput) QuickInput(model, assets?.rows.orEmpty().map { it.account }, busy,
+        deepSeekKey, { credential.save(it); deepSeekKey = it }) { quickInput = false }
     if (review) ImportReview(model, pending) { review = false }
     planEditor?.let { editor ->
         PlanForm(editor.day, editor.plan, busy, { planEditor = null },

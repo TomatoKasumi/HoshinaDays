@@ -199,6 +199,19 @@ class JournalModel(app: Application) : AndroidViewModel(app) {
             dao.save(entry)
         }
     }
+    internal fun saveQuickInput(plans: List<Plan>, entries: List<Entry>, done: () -> Unit) =
+        write(done) {
+            database.withTransaction {
+                plans.forEach { dao.save(it) }
+                for (entry in entries) {
+                    if (entry.accountId != null && database.assets().find(entry.accountId) == null) {
+                        throw BillException("该账户已删除，请重新选择")
+                    }
+                    dao.save(entry)
+                }
+            }
+        }
+
     fun remove(plan: Plan, done: () -> Unit) = write(done) { dao.remove(plan) }
     fun remove(entry: Entry, done: () -> Unit) = write(done) { dao.remove(entry) }
     fun toggle(plan: Plan) = write { dao.toggle(plan.id) }
